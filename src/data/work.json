@@ -53,6 +53,42 @@
       ]
     },
     {
+      "id": "bodo",
+      "company": "Bodo",
+      "year": 2026,
+      "published": true,
+      "project": "Creator and Maintainer",
+      "projectShort": "Creator",
+      "href": "https://usebodo.com",
+      "image": "",
+      "imageAlt": "",
+      "caption": ""
+    },
+    {
+      "id": "pshot",
+      "company": "pshot",
+      "year": 2026,
+      "published": true,
+      "project": "Creator and Maintainer",
+      "projectShort": "Creator",
+      "href": "https://pshot.dev",
+      "image": "",
+      "imageAlt": "",
+      "caption": ""
+    },
+    {
+      "id": "brijr-ui",
+      "company": "brijr/ui",
+      "year": 2026,
+      "published": true,
+      "project": "Creator and Maintainer",
+      "projectShort": "Creator",
+      "href": "https://ui.bridger.to",
+      "image": "",
+      "imageAlt": "",
+      "caption": ""
+    },
+    {
       "id": "matteros",
       "company": "MatterOS",
       "year": 2026,

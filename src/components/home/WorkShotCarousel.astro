@@ -37,7 +37,11 @@ const { shots, label, alt, eager = false } = Astro.props;
       <path d="M4 12h16M13 5l7 7-7 7" />
     </svg>
   </span>
-  <span class="shot-count" data-shot-count aria-live="polite" aria-atomic="true">1 / {shots.length}</span>
+  {/* The widest count sits invisibly in the same cell, so the pill keeps its width from 9 to 10. */}
+  <span class="shot-count" aria-live="polite" aria-atomic="true">
+    <span data-shot-count>1 / {shots.length}</span>
+    <span class="shot-count-sizer" aria-hidden="true">{shots.length} / {shots.length}</span>
+  </span>
 </div>
 
 <style>
@@ -101,7 +105,11 @@ const { shots, label, alt, eager = false } = Astro.props;
     font-size: 12px;
     font-variant-numeric: tabular-nums;
     pointer-events: none;
+    display: grid;
+    justify-items: end;
   }
+  .shot-count > * { grid-area: 1 / 1; }
+  .shot-count-sizer { visibility: hidden; }
   .shot-carousel:hover .shot-count { opacity: 1; }
   .shot-control:focus-visible span { display: grid; }
   @media (min-width: 768px) and (hover: hover) and (pointer: fine) {

@@ -1,12 +1,25 @@
 ---
-import IntroPhrase from "~/components/home/IntroPhrase.tsx";
+import IntroPhrase, { PHRASES } from "~/components/home/IntroPhrase.tsx";
 import { homeData } from "~/lib/home-data";
 
 const { phrases } = await homeData(Astro.url);
 ---
 
 <section>
-  <h2 class="font-light tracking-tight text-balance">
-    <span class="text-[var(--app-accent)]">WIP</span> is <IntroPhrase client:load {...(phrases && { phrases })} />
+  {/*
+    Every phrase is also laid out, invisibly, in the same grid cell as the live
+    line, so the heading is always as tall as its longest phrase and the
+    rotation never moves the page below it. The copies mirror the live markup
+    (an inline-block phrase) so they wrap the same way it does.
+  */}
+  <h2 class="grid font-light tracking-tight text-balance">
+    <span class="col-start-1 row-start-1">
+      <span class="text-[var(--app-accent)]">WIP</span> is <IntroPhrase client:load {...(phrases && { phrases })} />
+    </span>
+    {(phrases ?? PHRASES).map((phrase) => (
+      <span aria-hidden="true" class="invisible col-start-1 row-start-1">
+        WIP is <span class="inline-block max-w-full">{phrase}</span>
+      </span>
+    ))}
   </h2>
 </section>

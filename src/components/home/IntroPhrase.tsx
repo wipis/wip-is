@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useScramble } from "use-scramble";
 
-const PHRASES = [
+// HomeIntro.astro lays these out invisibly to reserve the heading's height.
+export const PHRASES = [
   "a design studio",
   "making internet products",
   "shipping open source",

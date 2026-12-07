@@ -8,6 +8,11 @@ import HomeIntro from "~/components/home/HomeIntro.astro";
 import StarMarks from "~/components/home/StarMarks.astro";
 import WorkList from "~/components/home/WorkList.astro";
 import WorkGallery from "~/components/home/WorkGallery.astro";
+import DemoDataToggle from "~/components/DemoDataToggle.astro";
+import { homeDataset } from "~/lib/home-data";
+
+// Fixtures (dev only) also show the gallery pane, which is hidden for now.
+const fixture = homeDataset(Astro.url) !== "demo";
 ---
 
 <Base>
@@ -24,7 +29,7 @@ import WorkGallery from "~/components/home/WorkGallery.astro";
         aria-label="Studio information"
         class="min-h-0 px-6 pt-12 pb-24"
       >
-        <div class="relative grid max-w-[33rem] gap-6 pt-24 text-[1.0625rem]">
+        <div class="relative grid max-w-[33rem] grid-cols-1 gap-6 pt-24 text-[1.0625rem]">
           <SiteHeader />
           <HomeIntro />
           <HomeAbout />
@@ -36,7 +41,7 @@ import WorkGallery from "~/components/home/WorkGallery.astro";
       <div
         role="region"
         aria-label="Work imagery"
-        hidden
+        hidden={!fixture}
         tabindex="0"
         data-scroll-pane
         class="min-h-0 min-w-0 px-6 pb-24 md:overflow-y-auto md:overscroll-contain md:pt-6"
@@ -46,5 +51,6 @@ import WorkGallery from "~/components/home/WorkGallery.astro";
     </article>
 
     <SiteFooter />
+    {import.meta.env.DEV && <DemoDataToggle />}
   </main>
 </Base>

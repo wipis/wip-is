@@ -1,0 +1,13 @@
+---
+// Dev only: the homepage with stress-test data, e.g. /data/worst. No pages
+// are generated in production builds. See src/lib/home-data.ts.
+import Home from "../index.astro";
+import { DATASETS } from "~/lib/home-data";
+
+export function getStaticPaths() {
+  if (!import.meta.env.DEV) return [];
+  return DATASETS.filter((dataset) => dataset !== "demo").map((dataset) => ({ params: { dataset } }));
+}
+---
+
+<Home />

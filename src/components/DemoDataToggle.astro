@@ -1,0 +1,51 @@
+---
+// Dev only (index.astro renders it behind import.meta.env.DEV): flips the
+// homepage between real data and the stress-test fixtures in lib/demo-data.ts.
+import { homeDataset, type Dataset } from "~/lib/home-data";
+
+const current = homeDataset(Astro.url);
+const options: [Dataset, string][] = [
+  ["demo", "Demo data"],
+  ["worst", "Worst case"],
+  ["empty", "Empty"],
+  ["one", "One"],
+  ["huge", "160 rows"],
+];
+---
+
+<nav class="demo-toggle" aria-label="Demo data">
+  {options.map(([value, label]) => (
+    <a href={value === "demo" ? "/" : `/data/${value}`} aria-current={value === current ? "true" : undefined}>{label}</a>
+  ))}
+</nav>
+
+<style>
+  .demo-toggle {
+    position: fixed;
+    bottom: 12px;
+    left: 50%;
+    z-index: 100;
+    display: flex;
+    gap: 2px;
+    max-width: calc(100vw - 24px);
+    padding: 3px;
+    overflow-x: auto;
+    transform: translateX(-50%);
+    border-radius: 999px;
+    background: #e5e5e5;
+    font: 12px/1 system-ui, sans-serif;
+    letter-spacing: 0;
+  }
+  .demo-toggle a {
+    flex-shrink: 0;
+    padding: 6px 10px;
+    border-radius: 999px;
+    color: #555;
+    white-space: nowrap;
+  }
+  .demo-toggle a[aria-current] {
+    background: #fff;
+    color: #111;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.12);
+  }
+</style>

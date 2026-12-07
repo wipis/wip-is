@@ -12,6 +12,17 @@ export const BRAND_NAME = "Work In Progress";
 export const COPYRIGHT_NAME = "Bridger Tower";
 export const LINK_CLASSNAME =
   "text-[var(--app-fg)] transition-colors duration-150 hover:text-[var(--app-accent)]";
+/**
+ * A label and value on one line, as in the Service and Work lists. The label
+ * keeps its full width while the value wraps, down to the value's longest
+ * word; only a label too long for the row wraps itself.
+ */
+export const ROW_CLASSNAME = "grid grid-cols-[minmax(0,max-content)_minmax(min-content,1fr)] gap-x-4";
+/**
+ * Two peers on one line, as in the Social list: each keeps its width while
+ * both fit, and they split the row when neither does.
+ */
+export const PAIR_ROW_CLASSNAME = "grid grid-cols-[minmax(0,max-content)_minmax(0,max-content)] justify-between gap-x-4";
 export const SOCIAL_LINKS = [
   "https://x.com/wipdes",
   "https://www.linkedin.com/company/wipdes",

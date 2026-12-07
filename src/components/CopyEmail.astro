@@ -16,9 +16,12 @@ const { class: className = "", label = "Email", email = CONTACT_EMAIL } = Astro.
     type="button"
     data-copy-email
     data-email={email}
-    class={`inline-block font-light text-[var(--app-fg)] hover:text-[var(--app-accent)] cursor-pointer transition-[color,scale] duration-200 ease-out motion-safe:active:scale-[0.97] ${className}`}
-    >{label}</button
+    class={`inline-grid font-light text-[var(--app-fg)] hover:text-[var(--app-accent)] cursor-pointer transition-[color,scale] duration-200 ease-out motion-safe:active:scale-[0.97] ${className}`}
   >
+    {/* Both labels share one cell, so the button keeps its size when the text swaps. */}
+    <span class="col-start-1 row-start-1" data-copy-label>{label}</span>
+    <span class="invisible col-start-1 row-start-1" data-copy-done>Copied</span>
+  </button>
   <span class="sr-only" role="status" aria-live="polite" data-copy-status></span>
 </span>
 
@@ -31,7 +34,12 @@ const { class: className = "", label = "Email", email = CONTACT_EMAIL } = Astro.
     const email = button.dataset.email;
     if (!email) continue;
 
-    const label = button.textContent ?? "Email";
+    const label = button.querySelector<HTMLElement>("[data-copy-label]");
+    const done = button.querySelector<HTMLElement>("[data-copy-done]");
+    const showCopied = (copied: boolean) => {
+      label?.classList.toggle("invisible", copied);
+      done?.classList.toggle("invisible", !copied);
+    };
     const status = button.parentElement?.querySelector<HTMLElement>(
       "[data-copy-status]"
     );
@@ -46,11 +54,11 @@ const { class: className = "", label = "Email", email = CONTACT_EMAIL } = Astro.
 
         await navigator.clipboard.writeText(email);
 
-        button.textContent = "Copied";
+        showCopied(true);
         if (status) status.textContent = "Email address copied";
         clearTimeout(timeout);
         timeout = setTimeout(() => {
-          button.textContent = label;
+          showCopied(false);
           if (status) status.textContent = "";
         }, COPIED_DURATION);
       } catch {

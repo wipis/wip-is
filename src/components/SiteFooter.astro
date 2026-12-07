@@ -1,6 +1,9 @@
 ---
 import ModeToggle from "~/components/ModeToggle.astro";
-import { COPYRIGHT_NAME, LINK_CLASSNAME } from "~/lib/constants";
+import { LINK_CLASSNAME } from "~/lib/constants";
+import { homeData } from "~/lib/home-data";
+
+const { copyright } = await homeData(Astro.url);
 
 // Resolved at build time now that the site is prerendered, so the copyright
 // year advances on the next deploy rather than at midnight on New Year's.
@@ -22,7 +25,7 @@ const year = new Date().getFullYear();
         href="https://bridger.to"
         target="_blank"
         rel="noopener noreferrer"
-        class={LINK_CLASSNAME}>{COPYRIGHT_NAME}</a
+        class={LINK_CLASSNAME}>{copyright}</a
       >
     </p>
 

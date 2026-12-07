@@ -1,5 +1,5 @@
 ---
-import { LINK_CLASSNAME } from "~/lib/constants";
+import { LINK_CLASSNAME, PAIR_ROW_CLASSNAME } from "~/lib/constants";
 import type { WorkItem } from "~/lib/work";
 
 interface Props {
@@ -16,16 +16,20 @@ const { label, items } = Astro.props;
     <slot name="prefix" />
     {
       items.map((item) => (
-        <li class="flex justify-between gap-4">
-          <span>{item.company}</span>
-          <a
-            href={item.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            class={LINK_CLASSNAME}
-          >
-            {item.handle ?? item.company}
-          </a>
+        <li class={PAIR_ROW_CLASSNAME}>
+          <span class="[overflow-wrap:anywhere]">{item.company}</span>
+          {item.href ? (
+            <a
+              href={item.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class={`text-right [overflow-wrap:anywhere] ${LINK_CLASSNAME}`}
+            >
+              {item.handle ?? item.company}
+            </a>
+          ) : (
+            <span class="text-right [overflow-wrap:anywhere]">{item.handle ?? item.company}</span>
+          )}
         </li>
       ))
     }

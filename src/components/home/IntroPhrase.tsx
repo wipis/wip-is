@@ -20,10 +20,10 @@ const HOLD_MS = 2400;
 const VARIANTS = ["scramble", "type", "fade", "slide", "blur"] as const;
 type Variant = (typeof VARIANTS)[number];
 
-const next = (index: number) => (index + 1) % PHRASES.length;
+const next = (index: number, count: number) => (index + 1) % count;
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-export default function IntroPhrase() {
+export default function IntroPhrase({ phrases = PHRASES }: { phrases?: string[] }) {
   // SSR always renders the scramble markup; the param is read after hydration.
   const [variant, setVariant] = useState<Variant>("scramble");
 
@@ -32,18 +32,18 @@ export default function IntroPhrase() {
     if (VARIANTS.includes(param as Variant)) setVariant(param as Variant);
   }, []);
 
-  if (variant === "type") return <TypePhrase />;
-  if (variant === "fade") return <FadePhrase motion="fade" />;
-  if (variant === "slide") return <FadePhrase motion="slide" />;
-  if (variant === "blur") return <FadePhrase motion="blur" />;
-  return <ScramblePhrase />;
+  if (variant === "type") return <TypePhrase phrases={phrases} />;
+  if (variant === "fade") return <FadePhrase phrases={phrases} motion="fade" />;
+  if (variant === "slide") return <FadePhrase phrases={phrases} motion="slide" />;
+  if (variant === "blur") return <FadePhrase phrases={phrases} motion="blur" />;
+  return <ScramblePhrase phrases={phrases} />;
 }
 
-function ScramblePhrase() {
+function ScramblePhrase({ phrases }: { phrases: string[] }) {
   const [index, setIndex] = useState(0);
   const labelRef = useRef<HTMLSpanElement>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  const phrase = PHRASES[index] ?? PHRASES[0];
+  const phrase = phrases[index] ?? phrases[0];
   const phraseRef = useRef(phrase);
   phraseRef.current = phrase;
 
@@ -65,7 +65,7 @@ function ScramblePhrase() {
       if (labelRef.current) labelRef.current.textContent = phraseRef.current;
       clearTimeout(timerRef.current);
       timerRef.current = setTimeout(() => {
-        setIndex(next);
+        setIndex((index) => next(index, phrases.length));
       }, HOLD_MS);
     },
   });
@@ -75,19 +75,19 @@ function ScramblePhrase() {
   return (
     <span className="contents">
       <span className="sr-only" ref={labelRef}>
-        {PHRASES[0]}
+        {phrases[0]}
       </span>
-      <span ref={ref} aria-hidden="true" className="whitespace-nowrap">
-        {PHRASES[0]}
+      <span ref={ref} aria-hidden="true" className="inline-block max-w-full">
+        {phrases[0]}
       </span>
     </span>
   );
 }
 
 /** Backspaces the phrase, then types the next one, with a blinking caret. */
-function TypePhrase() {
+function TypePhrase({ phrases }: { phrases: string[] }) {
   const [index, setIndex] = useState(0);
-  const [shown, setShown] = useState(PHRASES[0]);
+  const [shown, setShown] = useState(phrases[0]);
 
   useEffect(() => {
     let cancelled = false;
@@ -95,13 +95,13 @@ function TypePhrase() {
       let i = 0;
       while (!cancelled) {
         await wait(HOLD_MS);
-        const from = PHRASES[i];
+        const from = phrases[i];
         for (let n = from.length; n >= 0 && !cancelled; n--) {
           setShown(from.slice(0, n));
           await wait(28);
         }
-        i = next(i);
-        const to = PHRASES[i];
+        i = next(i, phrases.length);
+        const to = phrases[i];
         await wait(160);
         for (let n = 1; n <= to.length && !cancelled; n++) {
           setShown(to.slice(0, n));
@@ -117,8 +117,8 @@ function TypePhrase() {
 
   return (
     <span className="contents">
-      <span className="sr-only">{PHRASES[index]}</span>
-      <span aria-hidden="true" className="whitespace-nowrap">
+      <span className="sr-only">{phrases[index]}</span>
+      <span aria-hidden="true" className="inline-block max-w-full">
         {shown}
         <span className="ms-px inline-block w-px h-[1em] translate-y-[0.15em] bg-current animate-pulse" />
       </span>
@@ -141,7 +141,7 @@ const ENTER_FROM = {
 const SHOWN = { opacity: 1, transform: "translateY(0)", filter: "blur(0)" };
 
 /** Swaps whole phrases with a fade, a vertical slide, or a blur. */
-function FadePhrase({ motion }: { motion: keyof typeof OUT_STYLES }) {
+function FadePhrase({ phrases, motion }: { phrases: string[]; motion: keyof typeof OUT_STYLES }) {
   const [index, setIndex] = useState(0);
   const [phase, setPhase] = useState<"shown" | "out" | "from">("shown");
 
@@ -155,7 +155,7 @@ function FadePhrase({ motion }: { motion: keyof typeof OUT_STYLES }) {
         setPhase("out");
         await wait(250);
         if (cancelled) break;
-        i = next(i);
+        i = next(i, phrases.length);
         setIndex(i);
         setPhase("from");
         // Let the "from" position paint before transitioning in.
@@ -177,13 +177,13 @@ function FadePhrase({ motion }: { motion: keyof typeof OUT_STYLES }) {
 
   return (
     <span className="contents">
-      <span className="sr-only">{PHRASES[index]}</span>
+      <span className="sr-only">{phrases[index]}</span>
       <span
         aria-hidden="true"
-        className="inline-block whitespace-nowrap transition-[opacity,transform,filter] duration-250 ease-out"
+        className="inline-block max-w-full transition-[opacity,transform,filter] duration-250 ease-out"
         style={style}
       >
-        {PHRASES[index]}
+        {phrases[index]}
       </span>
     </span>
   );

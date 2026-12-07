@@ -1,5 +1,8 @@
 ---
-import { CONTACT_EMAIL, LINK_CLASSNAME } from "~/lib/constants";
+import { LINK_CLASSNAME } from "~/lib/constants";
+import { homeData } from "~/lib/home-data";
+
+const { email } = await homeData(Astro.url);
 ---
 
 <section
@@ -25,8 +28,8 @@ import { CONTACT_EMAIL, LINK_CLASSNAME } from "~/lib/constants";
   </p>
   <p>
     <span class="section-label block text-[var(--app-fg-muted)]">Commissions</span>
-    <a href={`mailto:${CONTACT_EMAIL}`} class={LINK_CLASSNAME}
-      >{CONTACT_EMAIL}</a
+    <a href={`mailto:${email}`} class={`[overflow-wrap:anywhere] ${LINK_CLASSNAME}`}
+      >{email}</a
     >
   </p>
 </section>

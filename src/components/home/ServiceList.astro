@@ -1,4 +1,5 @@
 ---
+import { ROW_CLASSNAME } from "~/lib/constants";
 import type { SERVICES } from "~/lib/work";
 
 interface Props {
@@ -7,22 +8,25 @@ interface Props {
 }
 
 const { label, groups } = Astro.props;
+const rows = groups.filter((group) => group.items.length);
 ---
 
-<div class="text-[var(--app-fg)] leading-relaxed">
-  <span class="section-label block text-[var(--app-fg-muted)]">{label}</span>
-  <ul>
-    {
-      groups.map(({ group, items, mobile }) => (
-        <li class="flex justify-between gap-4">
-          <span class="shrink-0 whitespace-nowrap text-[var(--app-fg-muted)]">{group}</span>
-          <span class="min-w-0 text-right">
-            {items.map((item, i) => (
-              <span class={mobile.includes(item) ? undefined : "max-md:hidden"}>{i ? ", " : ""}{item}</span>
-            ))}
-          </span>
-        </li>
-      ))
-    }
-  </ul>
-</div>
+{rows.length > 0 && (
+  <div class="text-[var(--app-fg)] leading-relaxed">
+    <span class="section-label block text-[var(--app-fg-muted)]">{label}</span>
+    <ul>
+      {
+        rows.map(({ group, items, mobile }) => (
+          <li class={ROW_CLASSNAME}>
+            <span class="text-[var(--app-fg-muted)] [overflow-wrap:anywhere]">{group}</span>
+            <span class="text-right">
+              {/* Phones show the shorter set, or every item when none is marked. */}
+              <span class="md:hidden">{(mobile.length ? mobile : items).join(", ")}</span>
+              <span class="max-md:hidden">{items.join(", ")}</span>
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+)}

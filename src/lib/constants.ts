@@ -10,8 +10,12 @@ export const APP_FOREGROUND_MUTED = "#888";
 export const CONTACT_EMAIL = "bt@wip.is";
 export const BRAND_NAME = "Work In Progress";
 export const COPYRIGHT_NAME = "Bridger Tower";
+/**
+ * Color only: `transition-colors` also animates outline-color, so the focus
+ * ring would fade in from the text color instead of appearing in the accent.
+ */
 export const LINK_CLASSNAME =
-  "text-[var(--app-fg)] transition-colors duration-150 hover:text-[var(--app-accent)] active:text-[var(--app-accent)]";
+  "text-[var(--app-fg)] transition-[color] duration-150 hover:text-[var(--app-accent)] active:text-[var(--app-accent)]";
 /**
  * A label and value on one line, as in the Service and Work lists. The label
  * keeps its full width while the value wraps, down to the value's longest

@@ -8,7 +8,7 @@
   type="button"
   data-mode-toggle
   aria-label="Toggle color mode"
-  class="mode-toggle grid size-11 shrink-0 -m-3 place-items-center text-[var(--app-accent)] hover:text-[var(--app-accent-hover)] active:text-[var(--app-accent-hover)]"
+  class="mode-toggle grid size-11 shrink-0 -m-3 place-items-center rounded-full focus-visible:outline-offset-0 text-[var(--app-accent)] hover:text-[var(--app-accent-hover)] active:text-[var(--app-accent-hover)]"
 >
   <svg
     data-icon="moon"
@@ -41,7 +41,9 @@
   /* Color hover animates always (a single control, not a list); the press
      scale is motion, so it only runs when motion is allowed. The button box is
      44px for the tap target, pulled back with a negative margin so the footer
-     layout is unchanged. */
+     layout is unchanged. Round, with the ring flush to the box, so its focus
+     ring matches the hero's arrow (a 44px circle) instead of a 48px square
+     around a 16px icon. */
   .mode-toggle {
     transition: color 0.15s ease-out;
   }

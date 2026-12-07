@@ -26,11 +26,20 @@ const { shots, label, alt, eager = false } = Astro.props;
       {shot.dark && <AsyncImage src={shot.dark} alt={alt} class="hidden h-full w-full object-contain dark:block" loading={eager && index === 0 ? "eager" : "lazy"} />}
     </div>
   ))}
+  {/* The same drawn arrow as the pointer cursor, so keyboard focus and hover show one icon. */}
   <button type="button" class="shot-control shot-previous" data-shot-direction="-1" aria-label={`Previous ${label} shot`}>
-    <span aria-hidden="true">←</span>
+    <span aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M20 12H4M11 5l-7 7 7 7" />
+      </svg>
+    </span>
   </button>
   <button type="button" class="shot-control shot-next" data-shot-direction="1" aria-label={`Next ${label} shot`}>
-    <span aria-hidden="true">→</span>
+    <span aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M4 12h16M13 5l7 7-7 7" />
+      </svg>
+    </span>
   </button>
   <span class="shot-cursor" aria-hidden="true" data-shot-cursor>
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -73,7 +82,6 @@ const { shots, label, alt, eager = false } = Astro.props;
     height: 40px;
     border-radius: 50%;
     background: var(--app-bg);
-    font-size: 24px;
   }
   .shot-previous span { left: 12px; }
   .shot-next span { right: 12px; }
@@ -110,7 +118,10 @@ const { shots, label, alt, eager = false } = Astro.props;
   }
   .shot-count > * { grid-area: 1 / 1; }
   .shot-count-sizer { visibility: hidden; }
-  .shot-carousel:hover .shot-count { opacity: 1; }
+  /* Keyboard users see where they are too (focus-visible, so a click doesn't
+     pin it on once the pointer leaves). */
+  .shot-carousel:hover .shot-count,
+  .shot-carousel:has(.shot-control:focus-visible) .shot-count { opacity: 1; }
   .shot-control:focus-visible span { display: grid; }
   @media (min-width: 768px) and (hover: hover) and (pointer: fine) {
     [data-ready] .shot-previous { display: block; }

@@ -184,6 +184,20 @@ const letters = Array.from({ length: COUNT }, (_, i) => {
   .hero-next:active {
     color: var(--app-accent);
   }
+
+  /* The same press as the mode toggle and copy button. `scale`, not
+     `transform`, so it doesn't fight the centering translate. */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-next {
+      transition:
+        color 150ms,
+        scale 160ms var(--ease-out-quint);
+    }
+
+    .hero-next:active {
+      scale: 0.97;
+    }
+  }
 </style>
 
 <script>

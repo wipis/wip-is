@@ -128,6 +128,24 @@
         outline-offset: 2px;
     }
 
+    /*
+      tabindex="-1" marks a target that only takes focus programmatically,
+      like <main> after the skip link. It isn't a control, so a ring around
+      the whole page would only be noise.
+    */
+    [tabindex="-1"]:focus {
+        outline: none;
+    }
+
+    /*
+      The fixed footer's fade covers the bottom 8rem of the screen. Keyboard
+      focus and in-page jumps scroll their target clear of it rather than
+      leaving it, and its ring, under the gradient.
+    */
+    html {
+        scroll-padding-bottom: 8rem;
+    }
+
     ::selection {
         background-color: var(--app-accent);
         color: var(--app-bg);

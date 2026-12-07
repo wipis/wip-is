@@ -3,7 +3,7 @@ import CopyEmail from "~/components/CopyEmail.astro";
 import HandleList from "~/components/home/HandleList.astro";
 import WorkLedger from "~/components/home/WorkLedger.astro";
 import ServiceList from "~/components/home/ServiceList.astro";
-import { LINK_CLASSNAME, PAIR_ROW_CLASSNAME } from "~/lib/constants";
+import { PAIR_ROW_CLASSNAME } from "~/lib/constants";
 import { homeData } from "~/lib/home-data";
 
 const { services, work, social, email } = await homeData(Astro.url);
@@ -14,7 +14,7 @@ const { services, work, social, email } = await homeData(Astro.url);
   <WorkLedger label="Work" items={work} />
   <HandleList label="Social" items={social}>
     <li slot="prefix" class={PAIR_ROW_CLASSNAME}>
-      <span>Work Email</span> <CopyEmail label={email} email={email} class={`text-right [overflow-wrap:anywhere] ${LINK_CLASSNAME}`} />
+      <span>Work Email</span> <CopyEmail label={email} email={email} class="text-right [overflow-wrap:anywhere]" />
     </li>
   </HandleList>
 </section>

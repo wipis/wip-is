@@ -66,6 +66,17 @@ function paint(theme: ResolvedTheme) {
     root.classList.add(theme);
   });
   syncToggles(theme);
+  syncThemeColor();
+}
+
+/** Tints the browser chrome and status bar to the page background. */
+function syncThemeColor() {
+  const color = getComputedStyle(document.documentElement)
+    .getPropertyValue("--app-bg")
+    .trim();
+  document
+    .querySelector('meta[name="theme-color"]')
+    ?.setAttribute("content", color);
 }
 
 /** Keeps every mode toggle's accessible label pointing at the *next* theme. */

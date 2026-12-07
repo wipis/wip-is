@@ -249,6 +249,25 @@
         cursor: pointer;
     }
 
+    /*
+      Touch. Tailwind's preflight already removes the gray tap flash, so each
+      control carries its own :active state instead. `manipulation` drops the
+      double-tap-to-zoom wait so taps fire at once (pinch zoom still works).
+      Button labels are controls, not content, so a long press shouldn't
+      select them.
+    */
+    a,
+    button,
+    [role="button"] {
+        touch-action: manipulation;
+    }
+
+    button,
+    [role="button"] {
+        -webkit-user-select: none;
+        user-select: none;
+    }
+
     canvas {
         background-color: var(--app-bg);
     }

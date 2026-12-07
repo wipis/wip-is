@@ -64,7 +64,22 @@ const structuredData = {
 <html lang="en" class="bg-[var(--app-bg)] font-light">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/*
+      viewport-fit=cover lets the page paint under the notch and home
+      indicator; the fixed footer and hero chrome pad themselves back out with
+      env(safe-area-inset-*).
+    */}
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    {/*
+      Light by default, matching the no-JS palette. The script below switches
+      it to dark with the theme class, and src/lib/theme.ts keeps it in step
+      on toggle — the palette follows a stored choice, not just the OS, so a
+      pair of media-query tags would be wrong whenever the two differ.
+    */}
+    <meta name="theme-color" content="#f5f5f5" />
 
     {/*
       First thing in the head so the font downloads in parallel with the
@@ -97,12 +112,17 @@ const structuredData = {
               ? "dark"
               : "light";
         document.documentElement.classList.add(theme);
+        // --app-bg for html.dark in globals.css.
+        if (theme === "dark") {
+          document
+            .querySelector('meta[name="theme-color"]')
+            ?.setAttribute("content", "#222222");
+        }
       })();
     </script>
 
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#222222" />
     <meta name="robots" content="index, follow" />
 
     <link rel="canonical" href={canonicalUrl} />

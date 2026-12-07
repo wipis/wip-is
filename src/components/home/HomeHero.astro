@@ -65,8 +65,8 @@ const letters = Array.from({ length: COUNT }, (_, i) => {
     ))}
   </div>
 
-  <p class="absolute start-6 top-6 text-base uppercase">{BRAND_NAME}</p>
-  <p class="absolute end-6 top-6 text-base uppercase">Applied Design</p>
+  <p class="hero-label absolute left-[max(1.5rem,env(safe-area-inset-left))] text-base uppercase">{BRAND_NAME}</p>
+  <p class="hero-label absolute right-[max(1.5rem,env(safe-area-inset-right))] text-base uppercase">Applied Design</p>
 
   <a href="#main" class="hero-next" aria-label="Scroll to the studio" data-hero-next>
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
@@ -127,9 +127,28 @@ const letters = Array.from({ length: COUNT }, (_, i) => {
     }
   }
 
+  /* The hero sits above the fixed footer (its letters paint over the footer's
+     fade) but is transparent, so the footer's link and mode toggle show
+     through it. Let taps reach them; only the hero's own text and arrow
+     catch the pointer. */
+  .hero {
+    pointer-events: none;
+  }
+
+  .hero-label,
+  .hero-next {
+    pointer-events: auto;
+  }
+
+  /* 24px from the edges, or clear of the notch and home indicator when those
+     are larger (viewport-fit=cover in Base.astro). */
+  .hero-label {
+    top: max(24px, env(safe-area-inset-top));
+  }
+
   .hero-next {
     position: absolute;
-    bottom: 24px;
+    bottom: max(24px, env(safe-area-inset-bottom));
     left: 50%;
     display: grid;
     place-items: center;
@@ -141,7 +160,21 @@ const letters = Array.from({ length: COUNT }, (_, i) => {
     transition: color 150ms;
   }
 
-  .hero-next:hover {
+  /* A 48px hit area around the 40px circle, without moving it. */
+  .hero-next::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+  }
+
+  /* Gated so a tap doesn't leave it stuck in the hover color on touch. */
+  @media (hover: hover) and (pointer: fine) {
+    .hero-next:hover {
+      color: var(--app-accent);
+    }
+  }
+
+  .hero-next:active {
     color: var(--app-accent);
   }
 </style>

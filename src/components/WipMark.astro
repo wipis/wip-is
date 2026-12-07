@@ -76,7 +76,13 @@ import {
       });
     };
 
-    mark.addEventListener("mouseenter", () => setHovered(true));
-    mark.addEventListener("mouseleave", () => setHovered(false));
+    // Mouse only: a tap fires mouseenter too, and with no mouseleave to
+    // follow, the mark would stay expanded on touch screens.
+    mark.addEventListener("pointerenter", (event) => {
+      if (event.pointerType === "mouse") setHovered(true);
+    });
+    mark.addEventListener("pointerleave", (event) => {
+      if (event.pointerType === "mouse") setHovered(false);
+    });
   }
 </script>

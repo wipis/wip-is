@@ -50,7 +50,7 @@
     .mode-toggle {
       transition:
         color 0.15s ease-out,
-        scale 0.2s ease-out;
+        scale 160ms var(--ease-out-quint);
     }
 
     .mode-toggle:active {
@@ -58,40 +58,42 @@
     }
   }
 
-  .mode-icon {
-    will-change: transform, opacity, filter;
-  }
-
-  /* Light (default): sun shown, moon parked small + blurred. */
-  [data-icon="moon"] {
-    opacity: 0;
-    transform: scale(0.25);
-    filter: blur(4px);
-  }
-  [data-icon="sun"] {
-    opacity: 1;
-    transform: scale(1);
-    filter: blur(0);
-  }
-
-  /* Dark: reverse. */
-  :global(html.dark) [data-icon="moon"] {
-    opacity: 1;
-    transform: scale(1);
-    filter: blur(0);
-  }
+  /* Light (default): sun shown. Dark: moon. With reduced motion the two
+     simply cross-fade. */
+  [data-icon="moon"],
   :global(html.dark) [data-icon="sun"] {
     opacity: 0;
-    transform: scale(0.25);
-    filter: blur(4px);
   }
 
+  [data-icon="sun"],
+  :global(html.dark) [data-icon="moon"] {
+    opacity: 1;
+  }
+
+  .mode-icon {
+    transition: opacity 150ms ease;
+  }
+
+  /* Otherwise the hidden icon also parks small and blurred, and grows back in. */
   @media (prefers-reduced-motion: no-preference) {
     .mode-icon {
+      will-change: transform, opacity, filter;
       transition:
-        opacity 0.2s ease-out,
-        transform 0.2s ease-out,
-        filter 0.2s ease-out;
+        opacity 200ms var(--ease-out-quint),
+        transform 200ms var(--ease-out-quint),
+        filter 200ms var(--ease-out-quint);
+    }
+
+    [data-icon="moon"],
+    :global(html.dark) [data-icon="sun"] {
+      transform: scale(0.25);
+      filter: blur(4px);
+    }
+
+    [data-icon="sun"],
+    :global(html.dark) [data-icon="moon"] {
+      transform: scale(1);
+      filter: blur(0);
     }
   }
 </style>

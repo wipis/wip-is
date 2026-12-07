@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useScramble } from "use-scramble";
 
 // HomeIntro.astro lays these out invisibly to reserve the heading's height.
@@ -40,13 +40,44 @@ export default function IntroPhrase({ phrases = PHRASES }: { phrases?: string[] 
   return <ScramblePhrase phrases={phrases} />;
 }
 
+const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
+
+function useReducedMotion() {
+  return useSyncExternalStore(
+    (onChange) => {
+      const query = window.matchMedia(REDUCED_MOTION);
+      query.addEventListener("change", onChange);
+      return () => query.removeEventListener("change", onChange);
+    },
+    () => window.matchMedia(REDUCED_MOTION).matches,
+    () => false,
+  );
+}
+
 function ScramblePhrase({ phrases }: { phrases: string[] }) {
   const [index, setIndex] = useState(0);
+  const reducedMotion = useReducedMotion();
   const labelRef = useRef<HTMLSpanElement>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  // Whether the phrase can be seen (on screen, tab in front), and whether it
+  // is mid-scramble.
+  const visibleRef = useRef(false);
+  const scramblingRef = useRef(false);
   const phrase = phrases[index] ?? phrases[0];
   const phraseRef = useRef(phrase);
   phraseRef.current = phrase;
+
+  // The hold only counts down while the phrase can be seen, so it never
+  // scrambles offscreen or in a background tab, and a phrase scrolled back
+  // into view gets its full hold before it changes.
+  const hold = () => {
+    clearTimeout(timerRef.current);
+    if (!visibleRef.current || scramblingRef.current) return;
+    timerRef.current = setTimeout(() => {
+      scramblingRef.current = true;
+      setIndex((index) => next(index, phrases.length));
+    }, HOLD_MS);
+  };
 
   const { ref } = useScramble({
     text: phrase,
@@ -55,8 +86,11 @@ function ScramblePhrase({ phrases }: { phrases: string[] }) {
     speed: 0.8,
     tick: 1,
     step: 1,
-    scramble: 3,
-    seed: 1,
+    // With reduced motion the library reveals the whole phrase in one step but
+    // still scrambles about one letter in eleven; none at all makes it a clean
+    // swap.
+    scramble: reducedMotion ? 0 : 3,
+    seed: reducedMotion ? 0 : 1,
     // Lowercase letters only, and no underscore "overdrive" fill, so the
     // in-between frames read as text rather than glitch noise.
     range: [97, 122],
@@ -64,14 +98,32 @@ function ScramblePhrase({ phrases }: { phrases: string[] }) {
     ignore: [" ", ","],
     onAnimationEnd() {
       if (labelRef.current) labelRef.current.textContent = phraseRef.current;
-      clearTimeout(timerRef.current);
-      timerRef.current = setTimeout(() => {
-        setIndex((index) => next(index, phrases.length));
-      }, HOLD_MS);
+      scramblingRef.current = false;
+      hold();
     },
   });
 
-  useEffect(() => () => clearTimeout(timerRef.current), []);
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+    let onScreen = false;
+    const update = () => {
+      visibleRef.current = onScreen && !document.hidden;
+      if (visibleRef.current) hold();
+      else clearTimeout(timerRef.current);
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      onScreen = !!entry?.isIntersecting;
+      update();
+    });
+    observer.observe(element);
+    document.addEventListener("visibilitychange", update);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", update);
+      clearTimeout(timerRef.current);
+    };
+  }, []);
 
   return (
     <span className="contents">

@@ -42,16 +42,19 @@ import {
 <style>
   /* Named properties only (never `transition: all`), and motion is opt-in for
      anyone who hasn't asked to reduce it. JS sets the width and each tile's
-     x/y; these declarations animate the change. */
+     x/y; these declarations animate the change. A strong ease-out, so the
+     word is mostly formed within the first ~80ms of the hover. The width is a
+     layout property, but the mark is absolutely positioned on its own, so
+     nothing else reflows. */
   @media (prefers-reduced-motion: no-preference) {
     [data-wip-mark] {
-      transition: width 0.3s ease-out;
+      transition: width 250ms var(--ease-out-quint);
     }
 
     [data-wip-mark] rect[data-tile] {
       transition:
-        x 0.3s ease-out,
-        y 0.3s ease-out;
+        x 250ms var(--ease-out-quint),
+        y 250ms var(--ease-out-quint);
     }
   }
 </style>

@@ -58,6 +58,15 @@
 }
 
 /*
+  Strong ease-out (easeOutQuint) for UI responses: presses, hovers that move
+  something, the mode icons. Tailwind utility: ease-out-quint. Static so the
+  variable is always emitted; component <style> blocks read it too.
+*/
+@theme static {
+    --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/*
   The default border color has changed to `currentcolor` in Tailwind CSS v4,
   so we've added these compatibility styles to make sure everything still
   looks the same as it did with Tailwind CSS v3.
@@ -128,7 +137,19 @@
     [data-scroll-pane] {
         --scrollbar-thumb: transparent;
         --scrollbar-track: transparent;
-        transition: --scrollbar-thumb 350ms ease, --scrollbar-track 350ms ease;
+    }
+
+    /*
+      The thumb fades in and out. Each frame of a transition on <html>
+      restyles the whole document (~530 elements), so it only runs where the
+      styled scrollbar is actually drawn: fine pointers. Touch browsers use
+      overlay scrollbars that ignore these styles.
+    */
+    @media (hover: hover) and (pointer: fine) {
+        html,
+        [data-scroll-pane] {
+            transition: --scrollbar-thumb 350ms ease, --scrollbar-track 350ms ease;
+        }
     }
 
     html.scroll-active,
@@ -288,9 +309,11 @@
         scrollbar-gutter: stable;
     }
 
-    /* The panes have their own scrollbars; the page's would sit beside them. */
+    /* The panes have their own scrollbars; the page's would sit beside them.
+       Hidden, so there's nothing for its fade to animate either. */
     html:has([data-hero]) {
         scrollbar-width: none;
+        transition: none;
     }
 
     html:has([data-hero])::-webkit-scrollbar {

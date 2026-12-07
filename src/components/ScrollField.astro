@@ -175,17 +175,23 @@
 
     const redraw = () => draw(drawnScroll || 0);
 
+    // The texture only changes with the scroll, so it draws on the frame after
+    // a scroll rather than polling every frame while the page sits still.
     const tick = (now: number) => {
-      frame = requestAnimationFrame(tick);
+      frame = 0;
       const { position } = sampleScroll(now);
-      // The texture only changes with the scroll, so only draw when it moved.
       if (position !== drawnScroll) draw(position);
+    };
+
+    const wake = () => {
+      if (!frame && !reducedMotion.matches) frame = requestAnimationFrame(tick);
     };
 
     const run = () => {
       cancelAnimationFrame(frame);
+      frame = 0;
       if (reducedMotion.matches) draw(0);
-      else frame = requestAnimationFrame(tick);
+      else wake();
     };
 
     const resizeObserver = new ResizeObserver(() => {
@@ -194,7 +200,13 @@
       redraw();
     });
 
+    // Lenis and the scrollbar fade toggle classes on <html> at every scroll
+    // start and stop; only a palette change needs the colors read again.
+    let dark = document.documentElement.classList.contains("dark");
     const themeObserver = new MutationObserver(() => {
+      const isDark = document.documentElement.classList.contains("dark");
+      if (isDark === dark) return;
+      dark = isDark;
       background = readColor("--app-bg");
       ink = readColor("--app-fg-muted");
       redraw();
@@ -203,6 +215,7 @@
     const onContextLost = (event: Event) => {
       event.preventDefault();
       cancelAnimationFrame(frame);
+      frame = 0;
     };
     const onContextRestored = () => {
       setup();
@@ -216,6 +229,10 @@
     resizeObserver.observe(canvas);
     themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
     reducedMotion.addEventListener("change", run);
+    // Capture, so the panes' own scrolling wakes it too. Base.astro's shift
+    // when it removes the hero also moves the measured position.
+    window.addEventListener("scroll", wake, { capture: true, passive: true });
+    window.addEventListener("wip:scrollshift", wake);
     canvas.addEventListener("webglcontextlost", onContextLost);
     canvas.addEventListener("webglcontextrestored", onContextRestored);
 
@@ -225,6 +242,8 @@
         resizeObserver.disconnect();
         themeObserver.disconnect();
         reducedMotion.removeEventListener("change", run);
+        window.removeEventListener("scroll", wake, { capture: true });
+        window.removeEventListener("wip:scrollshift", wake);
         canvas.removeEventListener("webglcontextlost", onContextLost);
         canvas.removeEventListener("webglcontextrestored", onContextRestored);
       });

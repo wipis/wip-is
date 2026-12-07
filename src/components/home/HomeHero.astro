@@ -84,8 +84,8 @@ const letters = Array.from({ length: COUNT }, (_, i) => {
     user-select: none;
   }
 
-  /* --r is set by the script once it runs. Until then the tangent comes from
-     the server's values below. */
+  /* The server's first frame. Once the script runs it writes each letter's
+     transform directly, with the same geometry in pixels. */
   .hero-letter {
     --tangent: var(--r-landscape);
     position: absolute;
@@ -98,8 +98,7 @@ const letters = Array.from({ length: COUNT }, (_, i) => {
     transform:
       translate(calc(50cqw + var(--u) * 38cqw), calc(50cqh + var(--v) * 30cqh))
       translate(-50%, -50%)
-      scale(1, var(--sy, 1))
-      rotate(var(--r, var(--tangent)));
+      rotate(var(--tangent));
   }
 
   @media (orientation: portrait) {
@@ -108,8 +107,16 @@ const letters = Array.from({ length: COUNT }, (_, i) => {
       transform:
         translate(calc(50cqw + var(--v) * 40cqw), calc(50cqh + var(--u) * 32cqh))
         translate(-50%, -50%)
-        scale(1, var(--sy, 1))
-        rotate(var(--r, var(--tangent)));
+        rotate(var(--tangent));
+    }
+  }
+
+  /* Each letter on its own layer, so moving it every frame only recomposites
+     instead of re-rasterizing the rotated text (4x-throttled phone: ~480ms of
+     raster per 4s down to ~0). Static when motion is reduced, so no layers. */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-letter {
+      will-change: transform;
     }
   }
 
@@ -188,11 +195,14 @@ const letters = Array.from({ length: COUNT }, (_, i) => {
   const LEAN = 30; // degrees the letters tip toward the scroll at full speed
   const STRETCH = 0.5; // extra vertical stretch at full speed
   const OPEN = 0.35; // how much wider the loop is once the hero is scrolled away
+  const MAX_STEP = 0.1; // s; a frame after a pause (background tab, offscreen) advances at most this
 
   const hero = document.querySelector<HTMLElement>("[data-hero]");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  // The same switch the stylesheet uses to stand the loop up.
+  const portraitLayout = window.matchMedia("(orientation: portrait)");
 
-  if (hero && !reducedMotion.matches) {
+  if (hero) {
     const letters = Array.from(hero.querySelectorAll<HTMLElement>("[data-hero-letter]"), (el) => ({
       el,
       t: Number(el.dataset.t),
@@ -210,11 +220,18 @@ const letters = Array.from({ length: COUNT }, (_, i) => {
     }).observe(hero);
 
     let frame = 0;
-    const start = performance.now();
+    let inView = false;
+    // Animation time, advanced by each frame's step rather than read off the
+    // clock, so the letters carry on from where they were after a pause
+    // instead of jumping ahead by however long the tab was hidden.
+    let time = 0;
+    let last = -1;
 
     const draw = (now: number) => {
-      const time = (now - start) / 1000;
+      time += last < 0 ? 0 : Math.min((now - last) / 1000, MAX_STEP);
+      last = now;
       const portrait = height > width;
+      const standing = portraitLayout.matches;
       // Scrolling winds the letters around the loop (back again on the way
       // up), a fast scroll loosens and tips them, and the loop opens out as
       // the hero leaves the screen.
@@ -231,20 +248,40 @@ const letters = Array.from({ length: COUNT }, (_, i) => {
         const v = (Math.sin(2 * t) + (letter.dv + Math.cos(time * 0.5 + letter.phase) * 0.03) * scatter) * open;
         const dx = portrait ? 0.4 * width * 2 * Math.cos(2 * t) : 0.38 * width * Math.cos(t);
         const dy = portrait ? 0.32 * height * Math.cos(t) : 0.3 * height * 2 * Math.cos(2 * t);
-        const r = `${((Math.atan2(dy, dx) * 180) / Math.PI + (letter.spin + drift * 8) * scatter + lean).toFixed(2)}deg`;
-        const style = letter.el.style;
-        style.setProperty("--u", u.toFixed(4));
-        style.setProperty("--v", v.toFixed(4));
-        style.setProperty("--r", r);
-        style.setProperty("--sy", stretch);
+        const r = (Math.atan2(dy, dx) * 180) / Math.PI + (letter.spin + drift * 8) * scatter + lean;
+        // The stylesheet's transform in pixels. Written straight to the
+        // element: four custom properties per letter cost ~40% more style
+        // recalculation each frame.
+        const x = standing ? width * (0.5 + v * 0.4) : width * (0.5 + u * 0.38);
+        const y = standing ? height * (0.5 + u * 0.32) : height * (0.5 + v * 0.3);
+        letter.el.style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) translate(-50%, -50%) scale(1, ${stretch}) rotate(${r.toFixed(2)}deg)`;
       }
       frame = requestAnimationFrame(draw);
     };
 
-    // Only animate while the hero is on screen.
-    new IntersectionObserver(([entry]) => {
+    const stop = () => {
       cancelAnimationFrame(frame);
-      if (entry?.isIntersecting) frame = requestAnimationFrame(draw);
+      frame = 0;
+    };
+
+    // Only animate while the hero is on screen and motion is welcome.
+    const update = () => {
+      stop();
+      if (!inView || reducedMotion.matches) return;
+      last = -1;
+      frame = requestAnimationFrame(draw);
+    };
+
+    new IntersectionObserver(([entry]) => {
+      inView = !!entry?.isIntersecting;
+      update();
     }).observe(hero);
+
+    // Asking for reduced motion mid-visit settles the letters back on the
+    // server's still frame.
+    reducedMotion.addEventListener("change", () => {
+      if (reducedMotion.matches) for (const { el } of letters) el.style.transform = "";
+      update();
+    });
   }
 </script>

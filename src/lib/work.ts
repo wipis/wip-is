@@ -12,7 +12,7 @@ export interface WorkItem {
   handle?: string;
 }
 
-// Client work and our own products in one ledger, sorted by year on render.
+// Full chronological list, including independent projects.
 export { LISTED_WORK as WORK_ITEMS } from "./work-posts";
 
 export const SOCIAL_ITEMS: WorkItem[] = [
@@ -26,10 +26,9 @@ export const SOCIAL_ITEMS: WorkItem[] = [
 
 /** `mobile` is the shorter set shown on phones, so each group fits on one line. */
 export const SERVICES: { group: string; items: string[]; mobile: string[] }[] = [
-  { group: "Product Design", items: ["Zero to One", "Interfaces", "Design Systems"], mobile: ["Zero to One", "Interfaces"] },
-  { group: "Engineering", items: ["Web Apps", "Native Apps", "Frontend", "Open Source"], mobile: ["Web Apps", "Native Apps"] },
-  { group: "AI Engineering", items: ["Agents", "LLM Apps", "MCP", "AI Interfaces"], mobile: ["Agents", "LLM Apps", "MCP"] },
-  { group: "Brand and Web", items: ["Identity", "Websites", "Landing Pages"], mobile: ["Identity", "Websites"] },
+  { group: "Products", items: ["Prototypes", "Web apps", "Native apps"], mobile: ["Web and native apps"] },
+  { group: "Launches", items: ["Brand", "Web design", "Development"], mobile: ["Brand and websites"] },
+  { group: "Ongoing work", items: ["Design and engineering retainers"], mobile: ["Monthly retainers"] },
 ];
 
 export const CREDITS = [

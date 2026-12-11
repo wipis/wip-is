@@ -3,7 +3,7 @@ export const SITE_URL = "https://wip.is";
 export const CANONICAL_HOST = "wip.is";
 export const SITE_TITLE = "WIP — Design and Engineering Studio";
 export const SITE_DESCRIPTION =
-  "Design and engineering studio by Bridger Tower. Brand, product, and web for select clients and projects.";
+  "Work In Progress is Bridger Tower’s independent design and engineering studio. I work with founders and software teams to build products and launch websites.";
 export const APP_BACKGROUND = "#222";
 export const APP_FOREGROUND = "#f5f5f5";
 export const APP_FOREGROUND_MUTED = "#888";

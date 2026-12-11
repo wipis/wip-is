@@ -5,6 +5,11 @@ import AsyncImage from "../AsyncImage.astro";
 import { homeData } from "~/lib/home-data";
 import WorkShotCarousel from "./WorkShotCarousel.astro";
 
+interface Props {
+  highlights?: boolean;
+}
+
+const { highlights = false } = Astro.props;
 const images = import.meta.glob<ImageMetadata>("/src/assets/work/*.{png,jpg,webp}", { eager: true, import: "default" });
 const { images: posts } = await homeData(Astro.url);
 // A path in work.json with no file behind it fails the build by name.
@@ -14,8 +19,22 @@ const asset = (path: string) => {
   return image;
 };
 const themed = (path: string, theme: "dark" | "light") => asset(path.replace("{theme}", theme));
+
+// Show one representative shot per project on the homepage.
+const selections = [
+  { id: "file-logic", alt: "File Logic’s homepage", caption: "I helped design and build File Logic, a tool that turns a lawyer’s case files into a timeline." },
+  { id: "shape-fs", alt: "A shared moodboard in Shape FS", caption: "I built Shape FS so teams and their AI agents can work from the same files." },
+  { id: "gui", alt: "Selecting text in a live website preview in Gui", caption: "Gui is an open-source Mac app I built to edit a running website with a coding agent." },
+];
+const shots = highlights ? selections.flatMap(({ id, alt, caption }) => {
+  const path = posts.find((post) => post.id === id)?.images?.[0];
+  return path ? [{ light: themed(path, "light"), dark: themed(path, "dark"), alt, caption }] : [];
+}) : [];
 ---
 
+{highlights ? (
+  shots.length > 0 && <WorkShotCarousel shots={shots} label="Project" />
+) : (
 <div class="grid gap-9">
   {posts.length ? posts.map((post, index) => <figure>
     {post.images && post.images.length > 1 ? <WorkShotCarousel
@@ -38,3 +57,4 @@ const themed = (path: string, theme: "dark" | "light") => asset(path.replace("{t
     </figcaption>
   </figure>}
 </div>
+)}

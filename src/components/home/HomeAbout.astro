@@ -1,35 +1,18 @@
 ---
 import { LINK_CLASSNAME } from "~/lib/constants";
-import { homeData } from "~/lib/home-data";
-
-const { email } = await homeData(Astro.url);
 ---
 
-<section
-  aria-label="About"
-  class="grid gap-4 text-[var(--app-fg)] leading-snug text-pretty text-justify hyphens-auto [hyphenate-limit-chars:7_4_4]"
->
+<section aria-label="About" class="grid gap-4 leading-snug text-pretty">
   <p>
-    Work In Progress is a product design and engineering studio run by <a
-      href="https://bridger.to"
-      target="_blank"
-      rel="noopener noreferrer"
-      class={LINK_CLASSNAME}>Bridger Tower</a
-    >. The studio’s work spans AI, brand, product, websites, and web and native apps for a small number of clients and
-    projects at a time.
+    I’m <a href="https://bridger.to" target="_blank" rel="noopener noreferrer" class={LINK_CLASSNAME}>Bridger Tower</a>,
+    a designer and software engineer. I work directly with founders and
+    product teams on developer tools, AI apps, and the websites that introduce them.
   </p>
   <p>
-    Recent work includes product and web for Vercel, Laravel, Browserbase, and
-    Supermetal, alongside ongoing work with early-stage teams.
+    I can help you turn a prototype into a product or join your team to
+    redesign an existing one. I design the interface and write the code.
   </p>
   <p>
-    In addition to client work, WIP builds and ships its own products and open
-    source, and publishes about the process on YouTube and X.
-  </p>
-  <p>
-    <span class="section-label block text-[var(--app-fg-muted)]">Commissions</span>
-    <a href={`mailto:${email}`} class={`[overflow-wrap:anywhere] ${LINK_CLASSNAME}`}
-      >{email}</a
-    >
+    <a href="#contact" class={LINK_CLASSNAME}>Work with me <span aria-hidden="true">↓</span></a>
   </p>
 </section>

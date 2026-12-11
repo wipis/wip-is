@@ -11,7 +11,7 @@ import WorkGallery from "~/components/home/WorkGallery.astro";
 import DemoDataToggle from "~/components/DemoDataToggle.astro";
 import { homeDataset } from "~/lib/home-data";
 
-// Fixtures (dev only) also show the gallery pane, which is hidden for now.
+// Only stress-test pages need the full gallery pane.
 const fixture = homeDataset(Astro.url) !== "demo";
 ---
 
@@ -38,16 +38,15 @@ const fixture = homeDataset(Astro.url) !== "demo";
         </div>
       </div>
 
-      <div
+      {fixture && <div
         role="region"
         aria-label="Work imagery"
-        hidden={!fixture}
         tabindex="0"
         data-scroll-pane
         class="min-h-0 min-w-0 px-6 pb-24 md:overflow-y-auto md:overscroll-contain md:pt-6"
       >
         <WorkGallery />
-      </div>
+      </div>}
     </article>
 
     <SiteFooter />

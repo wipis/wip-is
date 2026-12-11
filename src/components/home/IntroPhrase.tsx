@@ -3,15 +3,12 @@ import { useScramble } from "use-scramble";
 
 // HomeIntro.astro lays these out invisibly to reserve the heading's height.
 export const PHRASES = [
-  "a design studio",
-  "making internet products",
+  "my independent studio",
+  "designing products",
+  "building software",
+  "launching websites",
   "shipping open source",
-  "a founding partner",
-  "a state of mind",
-  "brand, product, and web",
   "still in progress",
-  "trusting the process",
-  "practicing kaizen",
 ];
 
 const HOLD_MS = 2400;

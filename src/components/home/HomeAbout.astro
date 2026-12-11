@@ -1,18 +1,35 @@
 ---
 import { LINK_CLASSNAME } from "~/lib/constants";
+import { homeData } from "~/lib/home-data";
+
+const { email } = await homeData(Astro.url);
 ---
 
-<section aria-label="About" class="grid gap-4 leading-snug text-pretty">
+<section
+  aria-label="About"
+  class="grid gap-4 text-[var(--app-fg)] leading-snug text-pretty text-justify hyphens-auto [hyphenate-limit-chars:7_4_4]"
+>
   <p>
-    I’m <a href="https://bridger.to" target="_blank" rel="noopener noreferrer" class={LINK_CLASSNAME}>Bridger Tower</a>,
-    a designer and software engineer. I work directly with founders and
-    product teams on developer tools, AI apps, and the websites that introduce them.
+    Work In Progress is the independent studio of <a
+      href="https://bridger.to"
+      target="_blank"
+      rel="noopener noreferrer"
+      class={LINK_CLASSNAME}>Bridger Tower</a
+    >, a designer and software engineer who works with founders and
+    product teams.
   </p>
   <p>
-    I can help you turn a prototype into a product or join your team to
-    redesign an existing one. I design the interface and write the code.
+    Recent work includes Vercel Academy, product launches for Laravel
+    and Browserbase, and the Supermetal website.
   </p>
   <p>
-    <a href="#contact" class={LINK_CLASSNAME}>Work with me <span aria-hidden="true">↓</span></a>
+    Some teams bring Bridger in for a single launch. Others work with him
+    week to week to design and build their product.
+  </p>
+  <p>
+    <span class="section-label block text-[var(--app-fg-muted)]">Project inquiries</span>
+    <a href={`mailto:${email}`} class={`[overflow-wrap:anywhere] ${LINK_CLASSNAME}`}
+      >{email}</a
+    >
   </p>
 </section>

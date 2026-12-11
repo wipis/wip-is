@@ -3,19 +3,22 @@ import { LINK_CLASSNAME, ROW_CLASSNAME } from "~/lib/constants";
 import type { WorkItem } from "~/lib/work";
 
 interface Props {
-  label?: string;
+  label: string;
   items: WorkItem[];
 }
 
 const { label, items } = Astro.props;
+
+// Newest first, like an exhibition list. Undated items sink to the bottom.
+const sorted = [...items].sort((a, b) => (b.year ?? 0) - (a.year ?? 0));
 ---
 
-{items.length > 0 && (
+{sorted.length > 0 && (
   <div class="text-[var(--app-fg)] leading-relaxed">
-    {label && <h3 class="section-label text-[var(--app-fg-muted)]">{label}</h3>}
+    <span class="section-label block text-[var(--app-fg-muted)]">{label}</span>
     <ul>
       {
-        items.map((item) => (
+        sorted.map((item) => (
           <li class={ROW_CLASSNAME}>
             <span class="[overflow-wrap:anywhere]">
               <span class="text-[var(--app-fg-muted)] tabular-nums">{item.year && `${item.year},`}</span>{" "}

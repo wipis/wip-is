@@ -1,8 +1,5 @@
 ---
-import { BRAND_NAME, LINK_CLASSNAME } from "~/lib/constants";
-import { homeData } from "~/lib/home-data";
-
-const { email } = await homeData(Astro.url);
+import { BRAND_NAME } from "~/lib/constants";
 
 // The letters of the name, repeated around a figure-eight. Positions are
 // rendered on the server (so the layout holds without JS or with reduced
@@ -68,11 +65,8 @@ const letters = Array.from({ length: COUNT }, (_, i) => {
     ))}
   </div>
 
-  <div class="hero-label absolute inset-x-0 flex flex-wrap items-start justify-between gap-x-2 ps-[max(1.5rem,env(safe-area-inset-left))] pe-[max(1.5rem,env(safe-area-inset-right))] text-xs min-[360px]:text-sm sm:text-base uppercase">
-    <p>{BRAND_NAME}</p>
-    <p class="max-lg:order-last max-lg:w-full max-lg:normal-case max-lg:text-[var(--app-fg-muted)] lg:absolute lg:left-1/2 lg:-translate-x-1/2">Design &amp; engineering for software teams</p>
-    <a href={`mailto:${email}`} class={`-m-2.5 p-2.5 ${LINK_CLASSNAME}`}>Start a project <span aria-hidden="true">↗</span></a>
-  </div>
+  <p class="hero-label absolute left-[max(1.5rem,env(safe-area-inset-left))] text-base uppercase">{BRAND_NAME}</p>
+  <p class="hero-label absolute right-[max(1.5rem,env(safe-area-inset-right))] text-base uppercase">Applied Design</p>
 
   <a href="#main" class="hero-next" aria-label="Scroll to the studio" data-hero-next>
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
@@ -142,13 +136,13 @@ const letters = Array.from({ length: COUNT }, (_, i) => {
 
   /* The hero sits above the fixed footer (its letters paint over the footer's
      fade) but is transparent, so the footer's link and mode toggle show
-     through it. Let taps reach them; only the hero's own text, link and arrow
+     through it. Let taps reach them; only the hero's own text and arrow
      catch the pointer. */
   .hero {
     pointer-events: none;
   }
 
-  .hero-label > *,
+  .hero-label,
   .hero-next {
     pointer-events: auto;
   }

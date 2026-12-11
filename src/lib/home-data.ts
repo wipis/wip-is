@@ -6,8 +6,6 @@ import { WORK_IMAGES } from "./work-posts";
 export interface HomeData {
   services: typeof SERVICES;
   work: WorkItem[];
-  independent?: WorkItem[];
-  archive?: WorkItem[];
   social: WorkItem[];
   email: string;
   copyright: string;
@@ -16,17 +14,9 @@ export interface HomeData {
   images: WorkPost[];
 }
 
-// Keep the homepage in editorial order and the rest of the ledger chronological.
-const select = (...ids: string[]) =>
-  ids.flatMap((id) => WORK_ITEMS.filter((post) => post.id === id));
-const clients = select("vercel", "laravel", "browserbase", "supermetal", "julius", "file-logic");
-const independent = select("shape-fs", "gui", "bodo", "pshot", "brijr-ui");
-
 const REAL: HomeData = {
   services: SERVICES,
-  work: clients,
-  independent,
-  archive: WORK_ITEMS.filter((post) => !clients.includes(post) && !independent.includes(post)),
+  work: WORK_ITEMS,
   social: SOCIAL_ITEMS,
   email: CONTACT_EMAIL,
   copyright: COPYRIGHT_NAME,

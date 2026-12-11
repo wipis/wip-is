@@ -70,10 +70,11 @@ import {
     const tiles = mark.querySelectorAll<SVGRectElement>("rect[data-tile]");
 
     let hovered = false;
+    let pressed = false;
     let focused = false;
 
     const render = () => {
-      const expanded = hovered || focused;
+      const expanded = hovered || pressed || focused;
       mark.style.width = `${expanded ? SVG_WIDTH : COLLAPSED_WIDTH}px`;
 
       tiles.forEach((tile, index) => {
@@ -83,8 +84,22 @@ import {
       });
     };
 
-    // Mouse only: a tap fires mouseenter too, and with no mouseleave to
-    // follow, the mark would stay expanded on touch screens.
+    // Touch and pen reveal the word only while pressed. Leave taps on the
+    // home link and scroll gestures to the browser.
+    mark.addEventListener("pointerdown", (event) => {
+      if (event.pointerType === "mouse" || !event.isPrimary) return;
+      pressed = true;
+      render();
+    });
+    const release = (event: PointerEvent) => {
+      if (!pressed || !event.isPrimary || event.pointerType === "mouse") return;
+      pressed = false;
+      render();
+    };
+    mark.addEventListener("pointerup", release);
+    mark.addEventListener("pointercancel", release);
+    mark.addEventListener("pointerleave", release);
+
     mark.addEventListener("pointerenter", (event) => {
       if (event.pointerType !== "mouse") return;
       hovered = true;

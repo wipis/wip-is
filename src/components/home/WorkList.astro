@@ -13,7 +13,7 @@ const { services, work, social, email } = await homeData(Astro.url);
   <ServiceList label="Service" groups={services} />
   <WorkLedger label="Work" items={work} />
   <HandleList label="Social" items={social}>
-    <li slot="prefix" class={PAIR_ROW_CLASSNAME}>
+    <li id="work-email" slot="prefix" class={`${PAIR_ROW_CLASSNAME} items-baseline scroll-mt-24`}>
       <span>Work Email</span> <CopyEmail label={email} email={email} class="text-right [overflow-wrap:anywhere]" />
     </li>
   </HandleList>

@@ -15,12 +15,27 @@ const { class: className = "", label = "Email", email = CONTACT_EMAIL } = Astro.
   <button
     type="button"
     data-copy-email
+    data-status="idle"
     data-email={email}
-    class={`inline-grid font-light text-[var(--app-fg)] hover:text-[var(--app-accent)] active:text-[var(--app-accent)] cursor-pointer transition-[color,scale] duration-150 ease-out-quint motion-safe:active:scale-[0.97] ${className}`}
+    class={`group/copy inline-grid items-center pointer-coarse:min-h-11 font-light text-[var(--app-fg)] hover:text-[var(--app-accent)] active:text-[var(--app-accent)] cursor-pointer transition-[color,scale] duration-150 ease-out-quint motion-safe:active:scale-[0.97] ${className}`}
   >
-    {/* Both labels share one cell, so the button keeps its size when the text swaps. */}
-    <span class="col-start-1 row-start-1" data-copy-label>{label}</span>
-    <span class="invisible col-start-1 row-start-1" data-copy-done>Copied</span>
+    {/* Keep the address as the accessible name. Only the status announces the result. */}
+    <span
+      class="col-start-1 row-start-1 transition-opacity duration-150 ease-out-quint group-data-[status=copied]/copy:opacity-0"
+      data-copy-label
+    >{label.split(/(?<=\.)|(?=@)/).map((part, index) => (
+      <>{index > 0 && <wbr />}{part}</>
+    ))}</span>
+    <span
+      class="col-start-1 row-start-1 inline-flex items-center justify-end gap-1 opacity-0 transition-opacity duration-150 ease-out-quint group-data-[status=copied]/copy:opacity-100"
+      data-copy-done
+      aria-hidden="true"
+    >
+      <svg class="size-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m3 8 3.25 3.25L13 4.5" />
+      </svg>
+      Copied
+    </span>
   </button>
   <span class="sr-only" role="status" aria-live="polite" data-copy-status></span>
 </span>
@@ -34,36 +49,38 @@ const { class: className = "", label = "Email", email = CONTACT_EMAIL } = Astro.
     const email = button.dataset.email;
     if (!email) continue;
 
-    const label = button.querySelector<HTMLElement>("[data-copy-label]");
-    const done = button.querySelector<HTMLElement>("[data-copy-done]");
-    const showCopied = (copied: boolean) => {
-      label?.classList.toggle("invisible", copied);
-      done?.classList.toggle("invisible", !copied);
-    };
     const status = button.parentElement?.querySelector<HTMLElement>(
       "[data-copy-status]"
     );
-
+    let latest = 0;
     let timeout: ReturnType<typeof setTimeout> | undefined;
 
+    function finish(result: "copied" | "failed") {
+      button.dataset.status = result;
+      if (status) status.textContent = result === "copied"
+        ? "Email address copied"
+        : "Unable to copy. Opening email.";
+      clearTimeout(timeout);
+      timeout = setTimeout(() => {
+        button.dataset.status = "idle";
+        if (status) status.textContent = "";
+      }, COPIED_DURATION);
+    }
+
     button.addEventListener("click", async () => {
+      // A slower, earlier attempt must never open Mail after a successful retry.
+      const press = ++latest;
       try {
-        // Falls back to the mail client when the Clipboard API is missing or
-        // blocked (insecure context, denied permission).
-        if (!navigator.clipboard?.writeText) throw new Error("no clipboard");
-
         await navigator.clipboard.writeText(email);
-
-        showCopied(true);
-        if (status) status.textContent = "Email address copied";
-        clearTimeout(timeout);
-        timeout = setTimeout(() => {
-          showCopied(false);
-          if (status) status.textContent = "";
-        }, COPIED_DURATION);
       } catch {
-        window.location.href = `mailto:${email}`;
+        if (press !== latest) return;
+        finish("failed");
+        const link = document.createElement("a");
+        link.href = `mailto:${email}`;
+        link.click();
+        return;
       }
+      if (press === latest) finish("copied");
     });
   }
 </script>

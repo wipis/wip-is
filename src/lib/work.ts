@@ -8,7 +8,7 @@ export interface WorkItem {
   project?: string;
   /** A shorter `project` for phones, so the line fits. */
   projectShort?: string;
-  /** Link text shown after the name, e.g. "@bridgertower". */
+  /** Link text shown after the name, e.g. "@bridgerto". */
   handle?: string;
 }
 
@@ -17,7 +17,7 @@ export { LISTED_WORK as WORK_ITEMS } from "./work-posts";
 
 export const SOCIAL_ITEMS: WorkItem[] = [
   { company: "YouTube", href: "https://youtube.com/@bridgertower", handle: "@bridgertower" },
-  { company: "Bridger X", href: "https://x.com/bridgertower", handle: "@bridgertower" },
+  { company: "Bridger X", href: "https://x.com/bridgerto", handle: "@bridgerto" },
   { company: "WIP LinkedIn", href: "https://www.linkedin.com/company/wipdes", handle: "@wipdes" },
   { company: "Bridger LinkedIn", href: "https://www.linkedin.com/in/brijr", handle: "@brijr" },
   { company: "WIP GitHub", href: "https://github.com/wipis", handle: "@wipis" },

@@ -1,5 +1,5 @@
 {
-  "revision": 5,
+  "revision": 6,
   "posts": [
     {
       "id": "bridger-tower",
@@ -17,6 +17,18 @@
         "/src/assets/work/bridger-to-2-{theme}.webp",
         "/src/assets/work/bridger-to-3-{theme}.webp"
       ]
+    },
+    {
+      "id": "brijr-ui",
+      "company": "brijr/ui",
+      "year": 2026,
+      "published": true,
+      "project": "Creator and Maintainer",
+      "projectShort": "Creator",
+      "href": "https://ui.bridger.to",
+      "image": "",
+      "imageAlt": "",
+      "caption": ""
     },
     {
       "id": "shape-fs",
@@ -72,18 +84,6 @@
       "project": "Creator and Maintainer",
       "projectShort": "Creator",
       "href": "https://pshot.dev",
-      "image": "",
-      "imageAlt": "",
-      "caption": ""
-    },
-    {
-      "id": "brijr-ui",
-      "company": "brijr/ui",
-      "year": 2026,
-      "published": true,
-      "project": "Creator and Maintainer",
-      "projectShort": "Creator",
-      "href": "https://ui.bridger.to",
       "image": "",
       "imageAlt": "",
       "caption": ""

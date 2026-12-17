@@ -89,6 +89,54 @@
       "caption": ""
     },
     {
+      "id": "cite",
+      "company": "Cite",
+      "year": 2026,
+      "published": true,
+      "project": "Creator and Maintainer",
+      "projectShort": "Creator",
+      "href": "https://cite.brijr.dev",
+      "image": "",
+      "imageAlt": "",
+      "caption": ""
+    },
+    {
+      "id": "brijr-ds",
+      "company": "brijr/ds",
+      "year": 2026,
+      "published": true,
+      "project": "Creator and Maintainer",
+      "projectShort": "Creator",
+      "href": "https://ds.bridger.to",
+      "image": "",
+      "imageAlt": "",
+      "caption": ""
+    },
+    {
+      "id": "skills",
+      "company": "Skills",
+      "year": 2026,
+      "published": true,
+      "project": "Creator and Maintainer",
+      "projectShort": "Creator",
+      "href": "https://github.com/brijr/skills",
+      "image": "",
+      "imageAlt": "",
+      "caption": ""
+    },
+    {
+      "id": "design-shots",
+      "company": "Design Shots",
+      "year": 2026,
+      "published": true,
+      "project": "Creator and Maintainer",
+      "projectShort": "Creator",
+      "href": "https://design-shots.com",
+      "image": "",
+      "imageAlt": "",
+      "caption": ""
+    },
+    {
       "id": "matteros",
       "company": "MatterOS",
       "year": 2026,
@@ -118,7 +166,7 @@
       "year": 2025,
       "published": true,
       "project": "Vercel Academy",
-      "href": "https://vercel.com",
+      "href": "https://vercel.com/academy",
       "image": "",
       "imageAlt": "",
       "caption": ""
@@ -129,7 +177,7 @@
       "year": 2025,
       "published": true,
       "project": "Nightwatch Launch",
-      "href": "https://laravel.com",
+      "href": "https://laravel.com/nightwatch",
       "image": "",
       "imageAlt": "",
       "caption": ""
@@ -349,7 +397,7 @@
       "published": true,
       "project": "Creator and Maintainer",
       "projectShort": "Creator",
-      "href": "https://github.com/brijr/iris",
+      "href": "https://iris.bridger.to",
       "image": "",
       "imageAlt": "",
       "caption": ""

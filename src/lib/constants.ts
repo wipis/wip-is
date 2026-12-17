@@ -29,7 +29,7 @@ export const ROW_CLASSNAME = "grid grid-cols-[minmax(0,max-content)_minmax(min-c
 export const PAIR_ROW_CLASSNAME = "grid grid-cols-[minmax(0,max-content)_minmax(0,max-content)] justify-between gap-x-4";
 export const SOCIAL_LINKS = [
   "https://x.com/wipdes",
-  "https://www.linkedin.com/company/wipdes",
+  "https://www.linkedin.com/company/wipds",
   "https://github.com/wipis",
   "https://t.me/wipis",
   "https://bridger.to",

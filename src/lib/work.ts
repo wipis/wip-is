@@ -18,7 +18,7 @@ export { LISTED_WORK as WORK_ITEMS } from "./work-posts";
 export const SOCIAL_ITEMS: WorkItem[] = [
   { company: "YouTube", href: "https://youtube.com/@bridgertower", handle: "@bridgertower" },
   { company: "Bridger X", href: "https://x.com/bridgerto", handle: "@bridgerto" },
-  { company: "WIP LinkedIn", href: "https://www.linkedin.com/company/wipdes", handle: "@wipdes" },
+  { company: "WIP LinkedIn", href: "https://www.linkedin.com/company/wipds", handle: "@wipds" },
   { company: "Bridger LinkedIn", href: "https://www.linkedin.com/in/brijr", handle: "@brijr" },
   { company: "WIP GitHub", href: "https://github.com/wipis", handle: "@wipis" },
   { company: "Bridger GitHub", href: "https://github.com/brijr", handle: "@brijr" },
